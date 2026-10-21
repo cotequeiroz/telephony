@@ -10,7 +10,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=kamailio
 PKG_VERSION:=6.0.1
-PKG_RELEASE:=2
+PKG_RELEASE:=2# cotequeiroz
 
 PKG_SOURCE_URL:=https://github.com/kamailio/kamailio/archive/refs/tags/
 PKG_SOURCE:=$(PKG_VERSION).tar.gz
@@ -462,7 +462,7 @@ $(eval $(call BuildKamailioModule,acc_diameter,Accounting for DIAMETER backend,,
 $(eval $(call BuildKamailioModule,acc_json,Accounting with records exported in JSON format,,+jansson +kamailio-mod-acc))
 $(eval $(call BuildKamailioModule,alias_db,Database-backend aliases,,))
 $(eval $(call BuildKamailioModule,app_jsdt,Execute JavaScript scripts,,))
-$(eval $(call BuildKamailioModule,app_lua,Execute embedded Lua scripts,,+liblua))
+$(eval $(call BuildKamailioModule,app_lua,Execute embedded Lua scripts,,+liblua5.4))
 $(eval $(call BuildKamailioModule,app_python3,Python3 scripting interpreter,,+python3-light))
 $(eval $(call BuildKamailioModule,app_ruby,Ruby scripting interpreter,,+libruby))
 $(eval $(call BuildKamailioModule,async,Asynchronous SIP handling functions,,+kamailio-mod-tm +kamailio-mod-tmx))
