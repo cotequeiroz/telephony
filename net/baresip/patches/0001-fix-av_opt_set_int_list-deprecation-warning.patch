@@ -1,0 +1,35 @@
+From f2a228c0147dd0a7e42e01301f12dd4f74914ee4 Mon Sep 17 00:00:00 2001
+From: Sebastian Reimers <hallo@studio-link.de>
+Date: Wed, 8 Oct 2025 08:29:30 +0200
+Subject: [PATCH] avfilter: fix av_opt_set_int_list deprecation warning (#3527)
+
+With ffmpeg 8.0 av_opt_set_int_list is deprecated
+---
+ modules/avfilter/filter.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/modules/avfilter/filter.c b/modules/avfilter/filter.c
+index 98349ae20b..0e76d48981 100644
+--- a/modules/avfilter/filter.c
++++ b/modules/avfilter/filter.c
+@@ -22,7 +22,6 @@ int filter_init(struct avfilter_st *st, const char *filter_descr,
+ 	const AVFilter *buffersrc, *buffersink;
+ 	AVFilterInOut *outputs, *inputs;
+ 	enum AVPixelFormat src_format = vidfmt_to_avpixfmt(frame->fmt);
+-	enum AVPixelFormat pix_fmts[] = { src_format, AV_PIX_FMT_NONE };
+ 	char args[512];
+ 	int err = 0;
+ 
+@@ -68,9 +67,9 @@ int filter_init(struct avfilter_st *st, const char *filter_descr,
+ 		goto end;
+ 	}
+ 
+-	err = av_opt_set_int_list(
+-		st->buffersink_ctx, "pix_fmts", pix_fmts, AV_PIX_FMT_NONE,
+-		AV_OPT_SEARCH_CHILDREN);
++	err = av_opt_set_bin(st->buffersink_ctx, "pix_fmts",
++			     (uint8_t *)&src_format, sizeof(src_format),
++			     AV_OPT_SEARCH_CHILDREN);
+ 	if (err < 0) {
+ 		warning("avfilter: cannot set output pixel format\n");
+ 		goto end;
