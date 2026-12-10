@@ -62,7 +62,6 @@ baresip-mods:= \
 	ctrl_tcp \
 	debug_cmd \
 	dtls_srtp \
-	ebuacip \
 	echo \
 	evdev \
 	fakevideo \
@@ -183,7 +182,6 @@ $(eval $(call BuildPlugin,ctrl_dbus,DBus control interface,+glib2))
 $(eval $(call BuildPlugin,ctrl_tcp,TCP control interface,))
 $(eval $(call BuildPlugin,debug_cmd,Debug commands,))
 $(eval $(call BuildPlugin,dtls_srtp,DTLS-SRTP end-to-end encryption,))
-$(eval $(call BuildPlugin,ebuacip,EBU ACIP [Audio Contribution over IP] Profile,))
 $(eval $(call BuildPlugin,echo,Echo server module,))
 $(eval $(call BuildPlugin,evdev,Linux input driver,))
 $(eval $(call BuildPlugin,fakevideo,Fake video input/output driver,))
