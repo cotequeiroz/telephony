@@ -7,7 +7,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=freeswitch
 PKG_VERSION:=1.10.12
-PKG_RELEASE:=3
+PKG_RELEASE:=3# cotequeiroz
 PKG_MAINTAINER:=
 
 PKG_SOURCE:=freeswitch-$(PKG_VERSION).-release.tar.xz
@@ -225,6 +225,8 @@ PKG_CONFIG_DEPENDS:= \
 include $(INCLUDE_DIR)/package.mk
 # iconv support
 include $(INCLUDE_DIR)/nls.mk
+
+TARGET_CFLAGS += -std=gnu17 -Wno-complain-wrong-lang
 
 FS_PERL_FEED:=$(TOPDIR)/feeds/packages/lang/perl
 
