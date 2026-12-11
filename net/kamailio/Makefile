@@ -248,6 +248,8 @@ include $(TOPDIR)/feeds/packages/lang/python/python3-version.mk
 # Build reproducibly
 TARGET_CFLAGS += -DVERSION_NODATE=1
 
+TARGET_CFLAGS += -std=gnu17
+
 PREBUILT_STAMP=$(STAGING_DIR)/stamp/.kamailio_prebuilt
 TAR_CMD:=$(HOST_TAR) -C $(PKG_BUILD_DIR) --strip-components 1 $(TAR_OPTIONS)
 
